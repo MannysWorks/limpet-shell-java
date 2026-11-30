@@ -14,9 +14,11 @@ public class Main {
 
             Scanner inputScanner = new Scanner(System.in); // Create a scanner obj to read inputs from user
             String commandInput = inputScanner.nextLine(); // Collect user input
-            String[] words = commandInput.trim().split("\\s+"); // Split command string into an array of words
-
-            Set<String> builtInCommands = new HashSet<>(Set.of("echo", "exit", "type", "pwd"));
+            String[] words = commandInput.trim().split("\\s+"); // Split cmd string into an array of words
+            String userPresentWorkingDirectory = System.getProperty("user.dir");
+            String userHomeDir = System.getProperty("user.home");
+            Set<String> builtInCommands = new HashSet<>(Set.of("echo", "exit", "type", "pwd", "cd")); // Set of built in
+                                                                                                      // cmds
 
             List<String> commands = new ArrayList<String>();
             for (String word : words) {
@@ -26,33 +28,44 @@ public class Main {
             Boolean commandCanBeExecuted = !isCommandAnExecutable(commands.get(0)).isEmpty();
 
             if (commandInput.equals("exit")) {
+
                 break;
+
             } else if (commandInput.startsWith("type ")) {
 
-                if (builtInCommands.contains(commandInput.substring(5))) { // If it is a built in command
+                if (builtInCommands.contains(words[1])) { // If it is a built in command
 
-                    System.out.println(commandInput.substring(5) + " is a shell builtin");
+                    System.out.println(words[1] + " is a shell builtin");
 
                 } else { // If it is not a built in command
-                    String fullPath = isCommandAnExecutable(commandInput.substring(5)); // Get the path of the
-                                                                                        // executable file if it exists
+
+                    String fullPath = isCommandAnExecutable(words[1]); // Get the path of the
+                                                                       // executable file if it exists
 
                     // If the command is an executable then the file exists and is an executable
-                    Boolean fileExistsAndIsExecutable = !isCommandAnExecutable(commandInput.substring(5)).isEmpty();
+                    Boolean fileExistsAndIsExecutable = !isCommandAnExecutable(words[1]).isEmpty();
 
                     if (fileExistsAndIsExecutable)
-                        System.out.println(commandInput.substring(5) + " is " + fullPath);
-                    else {
-                        System.out.println(commandInput.substring(5) + ": not found");
-                    }
 
+                        System.out.println(words[1] + " is " + fullPath);
+
+                    else {
+
+                        System.out.println(words[1] + ": not found");
+
+                    }
                 }
+
             } else if (commandInput.startsWith("echo ")) {
+
                 System.out.println(commandInput.substring(5)); // Echo command prints the input given
+
             } else if (commandInput.startsWith("pwd")) {
-                String userPresentWorkingDirectory = System.getProperty("user.dir");
+
                 System.out.println(userPresentWorkingDirectory);
+
             } else if (commandCanBeExecuted) {
+
                 // Creating the process with the given commands
                 ProcessBuilder pBuilder = new ProcessBuilder(commands);
 
@@ -67,10 +80,30 @@ public class Main {
                 String line;
 
                 while ((line = is.readLine()) != null)
+
                     System.out.println(line); // Print output from the running process after reading it
 
+            } else if (commandInput.startsWith("cd ")) {
+
+                Path pathToChangeTo = Paths.get(userHomeDir); // Make the userHomeDir a Path object
+
+                // If the given cmd does not contain the root dir then add it
+                if (!words[1].contains(userHomeDir)) {
+                    // Resolve the absolute path with the given cmd
+                    pathToChangeTo = pathToChangeTo.resolve(words[1]);
+                } else
+                    pathToChangeTo = Paths.get(words[1]); // Make the cmd a path if it contains the root dir
+
+                if (Files.exists(pathToChangeTo)) {
+                    System.setProperty("user.dir", pathToChangeTo.toString());
+                } else {
+                    System.out.println("cd: " + words[1] + ": No such file or directory");
+                }
+
             } else {
+
                 System.out.println(commandInput + ": command not found");
+
             }
 
         }
