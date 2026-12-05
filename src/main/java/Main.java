@@ -13,7 +13,7 @@ public class Main {
             System.out.print("$ "); // Prompt that indicates ready for input
 
             Scanner inputScanner = new Scanner(System.in); // Create a scanner obj to read inputs from user
-            String commandInput = inputScanner.nextLine(); // Collect user input
+            String commandInput = inputScanner.nextLine().toLowerCase(); // Collect user input
             String[] words = commandInput.trim().split("\\s+"); // Split cmd string into an array of words
             String userPresentWorkingDirectory = System.getProperty("user.dir");
             String userHomeDir = System.getProperty("user.home");
@@ -86,6 +86,10 @@ public class Main {
             } else if (commandInput.startsWith("cd ")) {
 
                 Path target = Paths.get(userPresentWorkingDirectory).resolve(words[1]).normalize();
+                String rootDependingOnSystem = userHomeDir;
+
+                if (System.getenv("HOME") != null)
+                    rootDependingOnSystem = System.getenv("HOME");
                 if (words[1].equals("~"))
                     target = Paths.get(userHomeDir);
 
