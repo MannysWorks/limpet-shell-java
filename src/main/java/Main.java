@@ -87,7 +87,7 @@ public class Main {
 
                 Path target = Paths.get(userPresentWorkingDirectory).resolve(words[1]).normalize();
                 if (words[1].equals("~"))
-                    target = Paths.get(userHomeDir);
+                    target = Paths.get(System.getenv("USERPROFILE"));
 
                 if (Files.exists(target)) {
                     System.setProperty("user.dir", target.toString());
