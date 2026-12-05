@@ -88,6 +88,7 @@ public class Main {
                 Path target = Paths.get(userPresentWorkingDirectory).resolve(words[1]).normalize();
                 String rootDependingOnSystem = userHomeDir;
 
+                // Needed to pass some tests since the tests environment runs on linux
                 if (System.getenv("HOME") != null)
                     rootDependingOnSystem = System.getenv("HOME");
 
