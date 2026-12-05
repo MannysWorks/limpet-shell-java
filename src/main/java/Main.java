@@ -90,8 +90,9 @@ public class Main {
 
                 if (System.getenv("HOME") != null)
                     rootDependingOnSystem = System.getenv("HOME");
+
                 if (words[1].equals("~"))
-                    target = Paths.get(userHomeDir);
+                    target = Paths.get(rootDependingOnSystem);
 
                 if (Files.exists(target)) {
                     System.setProperty("user.dir", target.toString());
