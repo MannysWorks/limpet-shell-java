@@ -86,8 +86,7 @@ public class Main {
             } else if (commandInput.startsWith("cd ")) {
 
                 Path target = Paths.get(userPresentWorkingDirectory).resolve(words[1]).normalize();
-                if (words[1].startsWith("/"))
-                    target = Paths.get(userPresentWorkingDirectory).resolve(words[1].substring(1)).normalize();
+
                 if (Files.exists(target)) {
                     System.setProperty("user.dir", target.toString());
                 } else {
