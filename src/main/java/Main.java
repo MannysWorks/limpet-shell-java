@@ -85,30 +85,11 @@ public class Main {
 
             } else if (commandInput.startsWith("cd ")) {
 
-                Path pathToChangeTo = Paths.get(userHomeDir); // Make the userHomeDir a Path object
-
-                // If the given cmd does not contain the root dir then add it
-                if (!words[1].contains(userHomeDir)) {
-                    // Resolve the absolute path with the given cmd
-                    pathToChangeTo = pathToChangeTo.resolve(words[1]);
-                } else
-                    pathToChangeTo = Paths.get(words[1]); // Make the cmd a path if it contains the root dir
-
-                // if the command is only "./" stay in same dir
-                if (words[1].equals("./"))
-                    pathToChangeTo = Paths.get(userPresentWorkingDirectory);
-                else {
-                    // Resolve the given path against the pwd
-                    pathToChangeTo = Paths.get(userPresentWorkingDirectory).resolve(words[1].substring(2));
-                }
-
-                if (words[1].startsWith("../")) {
-                    Path target = Paths.get(userPresentWorkingDirectory).resolve(words[1]).normalize();
-                    pathToChangeTo = target;
-                }
-
-                if (Files.exists(pathToChangeTo)) {
-                    System.setProperty("user.dir", pathToChangeTo.toString());
+                Path target = Paths.get(userPresentWorkingDirectory).resolve(words[1]).normalize();
+                if (words[1].startsWith("/"))
+                    target = Paths.get(userPresentWorkingDirectory).resolve(words[1].substring(1)).normalize();
+                if (Files.exists(target)) {
+                    System.setProperty("user.dir", target.toString());
                 } else {
                     System.out.println("cd: " + words[1] + ": No such file or directory");
                 }
