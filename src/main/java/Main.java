@@ -87,15 +87,12 @@ public class Main {
 
                 Path pathToChangeTo = Paths.get(userHomeDir); // Make the userHomeDir a Path object
 
-                // If we are not dealing with relative paths
-                if (!words[1].startsWith("./")) {
-                    // If the given cmd does not contain the root dir then add it
-                    if (!words[1].contains(userHomeDir)) {
-                        // Resolve the absolute path with the given cmd
-                        pathToChangeTo = pathToChangeTo.resolve(words[1]);
-                    } else
-                        pathToChangeTo = Paths.get(words[1]); // Make the cmd a path if it contains the root dir
-                }
+                // If the given cmd does not contain the root dir then add it
+                if (!words[1].contains(userHomeDir)) {
+                    // Resolve the absolute path with the given cmd
+                    pathToChangeTo = pathToChangeTo.resolve(words[1]);
+                } else
+                    pathToChangeTo = Paths.get(words[1]); // Make the cmd a path if it contains the root dir
 
                 // if the command is only "./" stay in same dir
                 if (words[1].equals("./"))
